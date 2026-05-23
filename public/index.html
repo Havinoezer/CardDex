@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CardDex</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <div class="pokeball"></div>
+      CardDex
+    </div>
+    <div class="header-actions">
+      <a href="/wishlist.html" class="btn">♡ Wishlist</a>
+      <button id="refreshBtn" class="btn">Preise aktualisieren</button>
+      <button id="addBtn" class="btn btn-primary">+ Karte hinzufügen</button>
+    </div>
+  </header>
+
+  <!-- STATISTIKEN -->
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-label">Gesamtwert</div>
+      <div class="stat-value" id="totalValue">€0.00</div>
+      <div class="stat-change" id="totalChange">–</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Karten</div>
+      <div class="stat-value" id="totalCards">0</div>
+      <div class="stat-change">im Portfolio</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Steigend</div>
+      <div class="stat-value green" id="risingCount">0</div>
+      <div class="stat-change">heute</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Fallend</div>
+      <div class="stat-value red" id="fallingCount">0</div>
+      <div class="stat-change">heute</div>
+    </div>
+  </div>
+
+  <!-- FILTER -->
+  <div class="content">
+    <div class="section-header">
+      <div class="section-title">Mein Portfolio</div>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Alle</button>
+        <button class="filter-btn" data-filter="up">Steigend</button>
+        <button class="filter-btn" data-filter="down">Fallend</button>
+      </div>
+    </div>
+
+    <!-- KARTEN GRID -->
+    <div class="cards-grid" id="cardsGrid">
+      <div class="empty-state">
+        <div class="empty-icon">⟁</div>
+        <div class="empty-title">Noch keine Karten</div>
+        <div class="empty-sub">Klicke auf „Karte hinzufügen" um loszulegen</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: KARTE HINZUFÜGEN -->
+  <div class="modal-overlay" id="addModal">
+    <div class="modal">
+      <div class="modal-title">Karte hinzufügen</div>
+      <input
+        type="text"
+        class="search-input"
+        id="searchInput"
+        placeholder="z.B. Glurak, Pikachu, Mewtu..."
+      />
+      <div class="search-status" id="searchStatus"></div>
+      <div class="search-results" id="searchResults"></div>
+      <div class="modal-footer">
+        <button class="btn" id="cancelBtn">Abbrechen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: KARTEN DETAIL -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal">
+      <div id="detailContent"></div>
+      <div class="modal-footer">
+        <button class="btn btn-danger" id="detailRemoveBtn">Entfernen</button>
+        <button class="btn" id="detailCloseBtn">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Wishlist</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <div class="pokeball"></div>
+    Wishlist
+  </div>
+
+  <div class="header-actions">
+    <button class="btn btn-primary" onclick="openModal()">+ Karte hinzufügen</button>
+    <a class="btn" href="/">← Portfolio</a>
+  </div>
+</header>
+
+<div class="content">
+  <div class="cards-grid" id="wishlistGrid"></div>
+</div>
+
+<!-- ADD MODAL -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <div class="modal-title">Karte suchen</div>
+
+    <input id="searchInput" class="search-input" placeholder="Karte suchen...">
+
+    <div class="search-results" id="searchResults"></div>
+
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal()">Schließen</button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal" id="detailContent"></div>
+</div>
+
+<script src="wishlist.js"></script>
+
+</body>
+</html>
